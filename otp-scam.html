@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Account Verification</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            background: #1f2937;
+            padding: 25px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: red;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>⚠ URGENT</h2>
+        <p>Your bank account will be suspended</p>
+        <p>Enter OTP to verify immediately</p>
+
+        <input placeholder="Enter OTP">
+        <button onclick="alert('Invalid OTP')">Verify Now</button>
+
+        <p style="font-size:12px;">secure-bank-verification-login.com</p>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Secure Bank Login</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #0ea5e9, #1e3a8a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 320px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .warning {
+            color: red;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card" id="loginBox">
+        <h2>Secure Bank</h2>
+        <p class="warning">⚠ Unusual login attempt detected</p>
+        <input placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button onclick="showOTP()">Login</button>
+        <p class="warning">Verify your account within 24 hours</p>
+    </div>
+
+    <div class="card" id="otpBox" style="display:none;">
+        <h3>Enter OTP</h3>
+        <input placeholder="Enter OTP">
+        <button onclick="fail()">Verify</button>
+    </div>
+
+    <script>
+        function showOTP() {
+            document.getElementById("loginBox").style.display = "none";
+            document.getElementById("otpBox").style.display = "block";
+        }
+        function fail() {
+            alert("Verification Failed - Try Again");
+        }
+    </script>
+
+</body>
+
+</html>

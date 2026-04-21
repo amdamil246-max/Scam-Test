@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Phishing Test Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        header {
+            padding: 15px;
+            text-align: center;
+            background: #1e293b;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .tabs {
+            display: flex;
+            background: #111827;
+            border-bottom: 2px solid #1f2937;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            border-right: 1px solid #1f2937;
+        }
+
+        .tab:hover {
+            background: #1f2937;
+        }
+
+        .tab.active {
+            background: #2563eb;
+            font-weight: bold;
+        }
+
+        .iframe-container {
+            width: 100%;
+            height: calc(100vh - 100px);
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+
+        .status-bar {
+            text-align: center;
+            padding: 8px;
+            font-size: 13px;
+            background: #020617;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        🛡️ Phishing Detection Test Dashboard
+    </header>
+
+    <div class="tabs">
+        <div class="tab active" onclick="loadPage('bank-phishing.html', this)">
+            🔴 Bank Phishing
+        </div>
+        <div class="tab" onclick="loadPage('otp-scam.html', this)">
+            🟠 OTP Scam
+        </div>
+        <div class="tab" onclick="loadPage('legit-site.html', this)">
+            🟢 Legit Site
+        </div>
+    </div>
+
+    <div class="iframe-container">
+        <iframe id="viewer" src="bank-phishing.html"></iframe>
+    </div>
+
+    <div class="status-bar" id="statusText">
+        Showing: Bank Phishing (High Risk Simulation)
+    </div>
+
+    <script>
+        function loadPage(page, element) {
+            document.getElementById("viewer").src = page;
+
+            // Update active tab
+            document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
+            element.classList.add("active");
+
+            // Update status text
+            const statusMap = {
+                "bank-phishing.html": "🔴 High Risk: Fake Banking Login + OTP",
+                "otp-scam.html": "🟠 Medium Risk: Urgent OTP Scam Page",
+                "legit-site.html": "🟢 Low Risk: Legitimate Website"
+            };
+
+            document.getElementById("statusText").innerText = statusMap[page];
+        }
+    </script>
+
+</body>
+
+</html>
